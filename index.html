@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>我的生活紀錄</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400;600&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Reset & Base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --white:   #ffffff;
+      --off-white: #f9f8f6;
+      --light:   #f0ede8;
+      --muted:   #a09890;
+      --text:    #2c2826;
+      --accent:  #7a6a5a;
+      --radius:  12px;
+      --max-w:   1100px;
+      --nav-h:   64px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      font-weight: 300;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.8;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { display: block; width: 100%; object-fit: cover; }
+
+    /* ── Layout helper ── */
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ════════════════════════
+       NAV
+    ════════════════════════ */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: var(--nav-h);
+      background: rgba(255,255,255,0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--light);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 100%;
+    }
+
+    .nav-logo {
+      font-family: 'Noto Serif TC', serif;
+      font-weight: 600;
+      font-size: 1.15rem;
+      letter-spacing: .08em;
+      color: var(--text);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: .85rem;
+      font-weight: 400;
+      letter-spacing: .06em;
+      color: var(--accent);
+      transition: color .2s;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    /* hamburger */
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .nav-toggle span {
+      width: 22px; height: 2px;
+      background: var(--accent);
+      border-radius: 2px;
+      transition: .3s;
+    }
+
+    /* ════════════════════════
+       HERO
+    ════════════════════════ */
+    .hero {
+      position: relative;
+      height: calc(100vh - var(--nav-h));
+      min-height: 500px;
+      display: flex;
+      align-items: flex-end;
+      background: var(--off-white);
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to bottom, rgba(249,248,246,0) 40%, rgba(249,248,246,0.95) 100%),
+        url('images/hero.jpg') center/cover no-repeat;
+    }
+    /* 尚未放置照片時顯示佔位色塊 */
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #e8e4df 0%, #d6cfc8 100%);
+      z-index: -1;
+    }
+
+    .hero-content {
+      position: relative;
+      padding: 0 24px 72px;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .hero-eyebrow {
+      font-size: .75rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .hero-title {
+      font-family: 'Noto Serif TC', serif;
+      font-size: clamp(2rem, 5vw, 3.6rem);
+      font-weight: 300;
+      line-height: 1.3;
+      color: var(--text);
+      max-width: 640px;
+    }
+
+    .hero-sub {
+      margin-top: 20px;
+      font-size: .95rem;
+      color: var(--muted);
+      max-width: 440px;
+    }
+
+    .hero-hint {
+      position: absolute;
+      bottom: 28px;
+      right: 28px;
+      font-size: .7rem;
+      letter-spacing: .12em;
+      color: var(--muted);
+      opacity: .55;
+    }
+
+    /* ════════════════════════
+       SECTION HEADER
+    ════════════════════════ */
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 40px;
+    }
+
+    .section-title {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 1.5rem;
+      font-weight: 400;
+      letter-spacing: .04em;
+    }
+
+    .section-more {
+      font-size: .8rem;
+      letter-spacing: .1em;
+      color: var(--muted);
+      border-bottom: 1px solid var(--light);
+      padding-bottom: 2px;
+      transition: color .2s, border-color .2s;
+    }
+    .section-more:hover { color: var(--text); border-color: var(--accent); }
+
+    /* ════════════════════════
+       LATEST — CARDS
+    ════════════════════════ */
+    .latest { padding: 96px 0; }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .card {
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--off-white);
+      transition: transform .25s, box-shadow .25s;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 40px rgba(0,0,0,.07);
+    }
+
+    .card-img {
+      height: 220px;
+      background: var(--light);
+      position: relative;
+      overflow: hidden;
+    }
+    .card-img img { height: 100%; }
+
+    .card-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      opacity: .35;
+    }
+
+    .card-body { padding: 24px 24px 28px; }
+
+    .card-tag {
+      font-size: .7rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .card-title {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 1.1rem;
+      font-weight: 400;
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+
+    .card-desc {
+      font-size: .85rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .card-date {
+      margin-top: 18px;
+      font-size: .72rem;
+      letter-spacing: .08em;
+      color: var(--light);
+      color: #c4bdb6;
+    }
+
+    /* ════════════════════════
+       ABOUT
+    ════════════════════════ */
+    .about {
+      padding: 96px 0;
+      background: var(--off-white);
+    }
+
+    .about-inner {
+      display: grid;
+      grid-template-columns: 1fr 360px;
+      gap: 72px;
+      align-items: center;
+    }
+
+    .about-text .section-title { margin-bottom: 28px; }
+
+    .about-text p {
+      font-size: .95rem;
+      color: #5a5250;
+      line-height: 1.95;
+      max-width: 480px;
+    }
+    .about-text p + p { margin-top: 16px; }
+
+    .about-cta {
+      display: inline-block;
+      margin-top: 32px;
+      padding: 12px 28px;
+      border: 1px solid var(--accent);
+      border-radius: 40px;
+      font-size: .82rem;
+      letter-spacing: .1em;
+      color: var(--accent);
+      transition: background .2s, color .2s;
+    }
+    .about-cta:hover { background: var(--accent); color: var(--white); }
+
+    .avatar-wrap {
+      position: relative;
+    }
+
+    .avatar {
+      width: 100%;
+      aspect-ratio: 3/4;
+      border-radius: var(--radius);
+      background: var(--light);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      opacity: .4;
+    }
+
+    .avatar-deco {
+      position: absolute;
+      width: 60%;
+      aspect-ratio: 1;
+      border: 1px solid var(--light);
+      border-radius: 50%;
+      top: -24px;
+      right: -24px;
+      pointer-events: none;
+    }
+
+    /* ════════════════════════
+       FOOTER
+    ════════════════════════ */
+    footer {
+      padding: 56px 0 40px;
+      border-top: 1px solid var(--light);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    .footer-logo {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 1rem;
+      letter-spacing: .08em;
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 20px;
+      list-style: none;
+    }
+
+    .footer-social a {
+      font-size: .8rem;
+      letter-spacing: .1em;
+      color: var(--muted);
+      transition: color .2s;
+    }
+    .footer-social a:hover { color: var(--text); }
+
+    .footer-copy {
+      width: 100%;
+      text-align: center;
+      font-size: .72rem;
+      color: var(--muted);
+      margin-top: 32px;
+      letter-spacing: .06em;
+    }
+
+    /* ════════════════════════
+       RWD
+    ════════════════════════ */
+    @media (max-width: 800px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: var(--nav-h);
+        left: 0; right: 0;
+        flex-direction: column;
+        gap: 0;
+        background: var(--white);
+        border-bottom: 1px solid var(--light);
+        padding: 8px 0 16px;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a {
+        display: block;
+        padding: 12px 28px;
+        font-size: .9rem;
+      }
+      .nav-toggle { display: flex; }
+
+      .cards {
+        grid-template-columns: 1fr;
+        max-width: 480px;
+        margin: 0 auto;
+      }
+
+      .about-inner {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+      .avatar-wrap { max-width: 300px; margin: 0 auto; }
+      .avatar-deco { display: none; }
+
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+    }
+
+    @media (max-width: 480px) {
+      .hero-content { padding-bottom: 48px; }
+      .latest, .about { padding: 64px 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══ NAV ══ -->
+  <nav>
+    <div class="container nav-inner">
+      <a href="index.html" class="nav-logo">日常切片</a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="photography.html">攝影</a></li>
+        <li><a href="fitness.html">健身</a></li>
+        <li><a href="reef.html">海缸</a></li>
+        <li><a href="about.html">關於我</a></li>
+      </ul>
+      <div class="nav-toggle" id="navToggle" aria-label="選單">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ══ HERO ══ -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content container">
+      <p class="hero-eyebrow">Life &amp; Record</p>
+      <h1 class="hero-title">用鏡頭、肌肉與海水，<br>記錄每一個當下。</h1>
+      <p class="hero-sub">這裡是我的生活切片——攝影作品、健身日誌，還有那缸讓我著迷的海洋。</p>
+    </div>
+    <span class="hero-hint">放置背景照片：images/hero.jpg</span>
+  </section>
+
+  <!-- ══ LATEST ══ -->
+  <section class="latest">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">最新紀錄</h2>
+        <a href="#" class="section-more">查看全部 →</a>
+      </div>
+
+      <div class="cards">
+
+        <!-- 攝影 -->
+        <article class="card">
+          <div class="card-img">
+            <div class="card-placeholder">📷</div>
+          </div>
+          <div class="card-body">
+            <p class="card-tag">攝影</p>
+            <h3 class="card-title">陽明山晨霧裡的藍色時刻</h3>
+            <p class="card-desc">凌晨四點出發，霧氣剛好覆蓋整座山谷，快門按下的瞬間一切都對了。</p>
+            <p class="card-date">2026 · 04 · 20</p>
+          </div>
+        </article>
+
+        <!-- 健身 -->
+        <article class="card">
+          <div class="card-img">
+            <div class="card-placeholder">🏋️</div>
+          </div>
+          <div class="card-body">
+            <p class="card-tag">健身</p>
+            <h3 class="card-title">深蹲破百公斤後的反思</h3>
+            <p class="card-desc">數字只是里程碑，真正讓我進步的是每次訓練後的覆盤與調整。</p>
+            <p class="card-date">2026 · 04 · 15</p>
+          </div>
+        </article>
+
+        <!-- 海缸 -->
+        <article class="card">
+          <div class="card-img">
+            <div class="card-placeholder">🐠</div>
+          </div>
+          <div class="card-body">
+            <p class="card-tag">海缸</p>
+            <h3 class="card-title">新入缸的火焰仙對珊瑚的好奇</h3>
+            <p class="card-desc">牠在礁石間游走了整整一個下午，我就這樣坐在缸前看了整整一個下午。</p>
+            <p class="card-date">2026 · 04 · 10</p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ ABOUT ══ -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="about-inner">
+
+        <div class="about-text">
+          <h2 class="section-title">關於我</h2>
+          <p>
+            我是一個喜歡透過不同媒介感受世界的人——相機讓我學會等待光線，健身讓我學會與身體對話，而那缸海水則教會我耐心與謙遜。
+          </p>
+          <p>
+            這個網站是我的私人紀錄簿，沒有濾鏡，只有真實的過程與感受。如果你也熱愛這些事，歡迎一起聊聊。
+          </p>
+          <a href="about.html" class="about-cta">了解更多</a>
+        </div>
+
+        <div class="avatar-wrap">
+          <div class="avatar">🙂</div>
+          <div class="avatar-deco"></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ FOOTER ══ -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <span class="footer-logo">日常切片</span>
+        <ul class="footer-social">
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">YouTube</a></li>
+          <li><a href="#">Email</a></li>
+        </ul>
+      </div>
+      <p class="footer-copy">© 2026 日常切片　All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    const toggle = document.getElementById('navToggle');
+    const links  = document.getElementById('navLinks');
+    toggle.addEventListener('click', () => links.classList.toggle('open'));
+    document.querySelectorAll('.nav-links a').forEach(a =>
+      a.addEventListener('click', () => links.classList.remove('open'))
+    );
+  </script>
+
+</body>
+</html>
